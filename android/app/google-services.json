@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "311866424481",
+    "project_id": "expensewise-6d8ad",
+    "storage_bucket": "expensewise-6d8ad.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:311866424481:android:fcee2118a14e7ad25c04e0",
+        "android_client_info": {
+          "package_name": "com.example.expensewise"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA08p8oK0nqLjHwlWetvl5JbxPmJ8cW8Cc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

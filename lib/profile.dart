@@ -34,9 +34,9 @@ class _ProfileState extends State<Profile> {
   }
 
   Future<void> _pickImage() async {
-    final ImagePicker _picker = ImagePicker();
+    final ImagePicker picker = ImagePicker();
     final XFile? pickedImage =
-        await _picker.pickImage(source: ImageSource.gallery);
+        await picker.pickImage(source: ImageSource.gallery);
 
     if (pickedImage != null) {
       SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -48,19 +48,6 @@ class _ProfileState extends State<Profile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        centerTitle: true,
-        title: Text(
-          'Profile',
-          style: TextStyle(
-            fontFamily: 'Roboto',
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: Colors.green,
-          ),
-        ),
-      ),
       body: Center(
         child: Container(
           padding: const EdgeInsets.all(16.0),
@@ -83,13 +70,12 @@ class _ProfileState extends State<Profile> {
                 child: CircleAvatar(
                   radius: 70,
                   backgroundColor: Colors.grey[800],
-                  backgroundImage: _avatarImage != null
-                      ? FileImage(_avatarImage!)
-                      : const AssetImage('assets/avatar.jpeg') as ImageProvider,
+                  backgroundImage:
+                      _avatarImage != null ? FileImage(_avatarImage!) : null,
                   child: _avatarImage == null
-                      ? const Icon(
-                          Icons.edit,
-                          size: 30,
+                      ? Icon(
+                          Icons.camera_alt,
+                          size: 40,
                           color: Colors.white,
                         )
                       : null,
@@ -141,6 +127,7 @@ class ProfileDetail extends StatelessWidget {
   final String value;
 
   const ProfileDetail({
+    super.key,
     required this.label,
     required this.value,
   });

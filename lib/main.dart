@@ -1,16 +1,18 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-// Ensure this path is correct
-import 'signup.dart';
-import 'home.dart';
-import 'login.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'signup_screen.dart';
+import 'signin_screen.dart';
 import 'profile.dart';
 import 'wallet.dart';
 import 'bills.dart';
-import 'chatbot.dart'; // Import your chatbot page
+import 'chatbot.dart';
+// Import your chatbot page
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   runApp(const MyApp());
 }
 
@@ -24,10 +26,17 @@ class MyApp extends StatelessWidget {
       themeMode: ThemeMode.system,
       home: const AppHome(),
       routes: {
-        '/login': (context) => Login(),
-        '/signup': (context) => SignUp(),
+        '/login': (context) => SignInScreen(),
+        '/signup': (context) => SignUpScreen(),
         '/profile': (context) => const Profile(),
-        '/wallet': (context) => const Wallet(),
+        // Updated the Wallet instantiation to include the required argument
+        '/wallet': (context) => Wallet(
+              onReduceWalletBalance: (double amount) {
+                // Logic to reduce the wallet balance
+                // For example, you can call a method to update the wallet balance state
+                print('Reduced wallet balance by: $amount');
+              },
+            ),
         '/bills': (context) => const Bills(),
         '/chatbot': (context) => Chatbot(), // Add this route
       },

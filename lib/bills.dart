@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'paymentPage.dart'; // Import the paymentPage.dart
 
 class Bills extends StatelessWidget {
   const Bills({super.key});
@@ -6,19 +7,6 @@ class Bills extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        centerTitle: true,
-        title: Text(
-          'Bills',
-          style: TextStyle(
-            fontFamily: 'Roboto',
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: Colors.green,
-          ),
-        ),
-      ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(
@@ -70,7 +58,7 @@ class Bills extends StatelessWidget {
                 label: 'Maintenance',
                 imagePath: 'assets/images/MAIN.png',
                 details: [
-                  {'label': 'Building Maintenance', 'amount': '₹ 2,000'},
+                  {'label': 'Home Maintenance', 'amount': '₹ 2,000'},
                 ],
               ),
             ],
@@ -189,7 +177,12 @@ class Bills extends StatelessWidget {
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-                    // Handle payment action
+                    // Navigate to PaymentPage when the Pay button is pressed
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const PaymentPage(),
+                      ),
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     foregroundColor: Colors.black,
